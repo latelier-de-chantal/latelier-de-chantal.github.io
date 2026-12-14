@@ -1,0 +1,434 @@
+ <html><title>Chargement en cours...</title>
+<!-- TROIS ETAPES D'INSTALLER EFFECT DE FADER IMAGE (IMAGE SLIDESHOW) :
+ 
+ 
+ 
+  1.  METTEZ LE CODE 1 ENTRE LES HEAD DU DOCUMENT HTML
+ 
+  2.  AJOUTER  onLoad DANS LA PREMIERE BALISE <BODY>
+ 
+  3.  PLACEZ LE DERNIER CODE 3 ENTRE LES BALISES <BODY> DU DOCUMENT HTML  -->
+ 
+ 
+ 
+<!-- ETAPE 1 : INSEREZ LE CODE 1  ENTRE LES BALISES <HEAD>..</HEAD>  -->
+ 
+
+ 
+<HEAD>
+ <meta charset="ISO-8859-1">
+ 
+ 
+<script> 
+
+var params=new Object();
+
+var tmp=window.location.search.substr(1).split("&");
+for (i=0; i<tmp.length; i++)
+{
+	data=tmp[i].split("=");
+	params[data[0]]=data[1];		
+}
+ 
+ 
+<!-- Ce script et d'autres sont sur le site GRATUIT -->
+ 
+<!-- LE CODE JAVA !! http://www.lecodejava.com -->
+ 
+ 
+// Definir les variables suivants
+ 
+ 
+// Definir la vitesse slideShowSpeed en millisecondes
+ 
+var slideShowSpeed = 0
+ 
+ 
+ 
+// La duree de crossfade en secondes)
+ 
+var crossFadeDuration = 3
+ 
+ 
+ 
+// Specifier les dossiers d'image
+ 
+var Pic = new Array() // ne toucher pas qa
+ 
+// pour ajouter plus d'images ou juste continuer
+ 
+// le modele, en ajoutant au tableau ci dessous
+ 
+ 
+ 
+
+
+
+
+ 
+var Desc = new Array()
+
+
+
+
+var disp = new Array()
+
+Pic[0] = '01.jpg'
+Desc[0] = 'Tapisserie au point de croix<br>Cartonette'
+disp[0] = 'Non disponible'
+
+Pic[1] = '02.jpg'
+Desc[1] = 'Biseau 45°'
+disp[1] = 'Non disponible'
+
+Pic[2] = '03.jpg'
+Desc[2] = 'Tapisserie<br>Encadrement double biseau 45°'
+disp[2] = 'Non disponible'
+
+Pic[3] = '04.jpg'
+Desc[3] = 'Tapisserie<br>Encadrement double biseau 45°'
+disp[3] = 'Non disponible'
+
+Pic[4] = '05.jpg'
+Desc[4] = 'Encre de Chine<br>Passe-partout interrompu avec gorge'
+disp[4] = 'Non disponible'
+
+Pic[5] = '06.jpg'
+Desc[5] = 'Pastel et encre de Chine<br>Passe-partout interrompu avec gorge'
+disp[5] = 'Disponible'
+
+Pic[6] = '07.jpg'
+Desc[6] = 'Aquarelle achetée<br>Biseau 45° octogonal'
+disp[6] = 'Non disponible'
+
+Pic[7] = '08.jpg'
+Desc[7] = 'Couple cathare à l&acute;encre de Chine aquarellée<br>Chantourné avec rehausse et embossage'
+disp[7] = 'Disponible'
+
+Pic[8] = '09.jpg'
+Desc[8] = 'Aquarelle<br>Biseau droit et filet'
+disp[8] = 'Disponible'
+
+Pic[9] = '10.jpg'
+Desc[9] = 'Tapisserie au point de croix<br>Biseau 45° inversé<br>Arche de Noé'
+disp[9] = 'Non disponible'
+
+Pic[10] = '11.jpg'
+Desc[10] = 'Passe-partout à raccords<br>Biseau 45°'
+disp[10] = 'Non disponible'
+
+Pic[11] = '12.jpg'
+Desc[11] = 'Les ouvertures multiples<br>Biseau 45°, filet et embossage'
+disp[11] = 'Non disponible'
+
+Pic[12] = '13.jpg'
+Desc[12] = 'Papier déchiré'
+disp[12] = 'Non disponible'
+
+Pic[13] = '14.jpg'
+Desc[13] = 'Lavis à l&acute;encre de Chine'
+disp[13] = 'Non disponible'
+
+Pic[14] = '15.jpg'
+Desc[14] = 'Diaphragme et filet'
+disp[14] = 'Non disponible'
+
+Pic[15] = '16.jpg'
+Desc[15] = 'Biseau fantaisie et filet'
+disp[15] = 'Non disponible'
+
+Pic[16] = '17.jpg'
+Desc[16] = 'Aquarelle<br>Biseau fantaisie et filet'
+disp[16] = 'Non disponible'
+
+Pic[17] = '18.jpg'
+Desc[17] = 'Aquarelle<br>Biseau fantaisie et filet'
+disp[17] = 'Non disponible'
+
+Pic[18] = '19.jpg'
+Desc[18] = 'Biseau perroquet et filet'
+disp[18] = 'Non disponible'
+
+Pic[19] = '20.jpg'
+Desc[19] = 'Biseaux éclatés'
+disp[19] = 'Non disponible'
+
+Pic[20] = '21.jpg'
+Desc[20] = 'Log cabin'
+disp[20] = 'Non disponible'
+
+Pic[21] = '22.jpg'
+Desc[21] = 'Biseau chevron'
+disp[21] = 'Non disponible'
+
+Pic[22] = '23.jpg'
+Desc[22] = 'Biseau loto octogonal et filet'
+disp[22] = 'Non disponible'
+
+Pic[23] = '24.jpg'
+Desc[23] = 'Ouverture éventail et tressage ajouré'
+disp[23] = 'Non disponible'
+
+Pic[24] = '25.jpg'
+Desc[24] = 'Biseau fou'
+disp[24] = 'Non disponible'
+
+Pic[25] = '26.jpg'
+Desc[25] = 'Cartouche et dentelle'
+disp[25] = 'Non disponible'
+
+Pic[26] = '27.jpg'
+Desc[26] = 'Biseau fantaisie incurvé et filet'
+disp[26] = 'Non disponible'
+
+Pic[27] = '28.jpg'
+Desc[27] = 'Superposition de cartonnettes décalées'
+disp[27] = 'Non disponible'
+
+Pic[28] = '29.jpg'
+Desc[28] = 'Biseau enveloppe'
+disp[28] = 'Disponible'
+
+Pic[29] = '30.jpg'
+Desc[29] = 'Biseau en coupé-décalé'
+disp[29] = 'Non disponible'
+
+Pic[30] = '31.jpg'
+Desc[30] = 'Hexagones tressés'
+disp[30] = 'Disponible'
+
+Pic[31] = '32.jpg'
+Desc[31] = 'Biseau 45° et escalier'
+disp[31] = 'Non disponible'
+
+Pic[32] = '33.jpg'
+Desc[32] = 'Biseau Fantaisie et Filet'
+disp[32] = 'Non disponible'
+
+Pic[33] = '34.jpg'
+Desc[33] = 'Biseau 45°'
+disp[33] = 'Disponible'
+
+Pic[34] = '35.jpg'
+Desc[34] = 'Entre-deux verres<br>Papyrus "Bastet"'
+disp[34] = 'Non disponible'
+
+Pic[35] = '36.jpg'
+Desc[35] = 'Biseau fantaisie incurvé'
+disp[35] = 'Non disponible'
+
+Pic[36] = '37.jpg'
+Desc[36] = 'Biseau fantaisie incurvé'
+disp[36] = 'Non disponible'
+
+
+// ne pas Toucher(editer) la ligne ci dessous
+
+
+
+
+var t
+
+var j = params['diapo']-2
+
+var p = Pic.length
+
+function changedelay(duree) {
+   slideShowSpeed = duree
+   clearTimeout(t)
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+  document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+}
+
+function annuledelay() {
+   slideShowSpeed = 0
+   clearTimeout(t)
+   t = null
+document.images.Diapostate.src = "../diap0.jpg"
+}
+
+
+
+
+function runSlideShow(){
+
+
+
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j + 1
+
+   if (j > (p-1))  { annuledelay(); j--; }
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+document.title=Desc[j]
+
+
+
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+function nextSlideShow(){
+clearTimeout(t)
+
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j + 1
+
+   if (j > (p-1)) j=0
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+document.title=Desc[j]
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+function prevSlideShow(){
+clearTimeout(t)
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j - 1
+
+   if (j < 0) j=p-1
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+ document.title=Desc[j]
+
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+</script>
+ 
+ 
+ 
+</HEAD>
+ 
+ 
+ 
+<!-- ETAPE 2 : INSEREZ  onLoad DANS LA PREMIERE BALISES <BODY> DU DOCUMENT  -->
+ 
+ 
+ 
+<BODY onLoad="runSlideShow()">
+ 
+ 
+ 
+<!-- ETAPE 3 : INSEREZ LE CODE CI DESSOUS ENTRE LES DEUX BALISES <BODY>...</BODY> DU DOCUMENT  -->
+ 
+ 
+ 
+<!-- Ce script et d'autres sont sur le site Gratuit -->
+ 
+<!-- Le code java!! http://lecodejava.com -->
+ <center>
+
+<img src="slideshow1_1.jpg" name='Diapostate'></td>
+<br>
+<font face="Arial" size="3">
+<a href="javascript:annuledelay();" title="Arrêter le défilement automatique des images">Désactiver le diaporama</a>
+<br>Activer le diaporama avec <a href="javascript:changedelay(2000);" title="Faire défiler automatiquement en affichant chaque image pendant 2 secondes">2</a>, <a href="javascript:changedelay(5000);" title="Faire défiler automatiquement en affichant chaque image pendant 5 secondes">5</a> ou 
+<a href="javascript:changedelay(10000);" title="Faire défiler automatiquement en affichant chaque image pendant 10 secondes">10</a> secondes entre les images
+ <br><br><br>
+<table border="0" cellpadding="0" style="border-spacing: 50px 10px;" width="100%">
+<tr><td></td><td id='myCell'><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>Chargement en cours... Veuillez patienter.</center></font>
+</td></tr></table></td>
+<tr></tr><tr></tr><tr></tr><tr></tr>
+ <tr><td><font face="Arial" size="7">
+<p align="left"><a title="Afficher l'image précédente" href="javascript:prevSlideShow()"><font face="Lucida Calligraphy" size="3" color="light-gray">Précédent</a></font></p></td>
+ 
+<td id="VU">
+ <center>
+<img src="slideshow1_1.jpg" name='SlideShow'></td>
+ </center>
+
+<td><font face="Arial" size="7">
+<p align="right"><font face="Lucida Calligraphy" size="3" color="light-gray">&nbsp;&nbsp;<a title="Afficher l'image suivante" href="javascript:nextSlideShow()">Suivant</a>&nbsp;&nbsp;</font></p></td></tr>
+
+</tr>
+</table>
+ </font>
+ </center>
+ 
+<p align=center><a href="index.html" border="0"
+onMouseOver="document.img_1.src='../retour-rouge-vif.png';"
+onMouseOut="document.img_1.src='../retour-rouge-fonce.png';">
+<img name="img_1" src="../retour-rouge-fonce.png" title="Revenir aux miniatures"> </a></td>
+</p> 
+ 
+<!-- Script Size:  2.64 KB --></html>

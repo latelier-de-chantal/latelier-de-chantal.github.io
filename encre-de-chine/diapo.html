@@ -1,0 +1,322 @@
+ <html><title>Chargement en cours...</title>
+<!-- TROIS ETAPES D'INSTALLER EFFECT DE FADER IMAGE (IMAGE SLIDESHOW) :
+ 
+ 
+ 
+  1.  METTEZ LE CODE 1 ENTRE LES HEAD DU DOCUMENT HTML
+ 
+  2.  AJOUTER  onLoad DANS LA PREMIERE BALISE <BODY>
+ 
+  3.  PLACEZ LE DERNIER CODE 3 ENTRE LES BALISES <BODY> DU DOCUMENT HTML  -->
+ 
+ 
+ 
+<!-- ETAPE 1 : INSEREZ LE CODE 1  ENTRE LES BALISES <HEAD>..</HEAD>  -->
+ 
+
+ 
+<HEAD>
+ <meta charset="ISO-8859-1">
+ 
+ 
+<script> 
+
+var params=new Object();
+
+var tmp=window.location.search.substr(1).split("&");
+for (i=0; i<tmp.length; i++)
+{
+	data=tmp[i].split("=");
+	params[data[0]]=data[1];		
+}
+ 
+ 
+<!-- Ce script et d'autres sont sur le site GRATUIT -->
+ 
+<!-- LE CODE JAVA !! http://www.lecodejava.com -->
+ 
+ 
+// Definir les variables suivants
+ 
+ 
+// Definir la vitesse slideShowSpeed en millisecondes
+ 
+var slideShowSpeed = 0
+ 
+ 
+ 
+// La duree de crossfade en secondes)
+ 
+var crossFadeDuration = 3
+ 
+ 
+ 
+// Specifier les dossiers d'image
+ 
+var Pic = new Array() // ne toucher pas qa
+ 
+// pour ajouter plus d'images ou juste continuer
+ 
+// le modele, en ajoutant au tableau ci dessous
+ 
+ 
+ 
+Pic[0] = '01-fleurs-de-lys-nd.jpg'
+Pic[1] = '02-dragon-chinois-nd.jpg'
+Pic[2] = '03-paysage-chinois-d.jpg'
+Pic[3] = '04-couple-cathare-d.jpg'
+Pic[4] = '05-mouillac-sur-papier-de-calligraphie-nd.jpg'
+Pic[5] = '06-estampe-japonaise-d.jpg'
+Pic[6] = '07-faucon-estampe-japonaise-d.jpg'
+Pic[7] = '08-estampe-japonaise.jpg'
+Pic[8] = '09-estampe-japonaise.jpg'
+Pic[9] = '10-estampe-japonaise.jpg'
+Pic[10] = '11-800ans-nd.jpg'
+Pic[11] = '12-estampe-jap-d.jpg'
+Pic[12] = '13-japonaise-en-kimono.jpg'
+
+
+ 
+var Desc = new Array()
+
+Desc[0] = 'Fleurs de lys'
+Desc[1] = 'Dragon chinois'
+Desc[2] = 'Paysage chinois'
+Desc[3] = 'Couple cathare'
+Desc[4] = 'Mouillac<br>sur papier de calligraphie'
+Desc[5] = 'Estampe japonaise'
+Desc[6] = 'Faucon<br>Estampe japonaise'
+Desc[7] = 'Estampe japonaise'
+Desc[8] = 'Estampe japonaise'
+Desc[9] = 'Estampe japonaise'
+Desc[10] = '800 ans du Château<br>des Tours à Anse'
+Desc[11] = 'Estampe japonaise'
+Desc[12] = 'Japonaise en kimono'
+
+
+var disp = new Array()
+disp[0] = 'Non disponible'
+disp[1] = 'Non disponible'
+disp[2] = 'Disponible'
+disp[3] = 'Non disponible'
+disp[4] = 'Non disponible'
+disp[5] = 'Disponible'
+disp[6] = 'Disponible'
+disp[7] = 'Non disponible'
+disp[8] = 'Disponible'
+disp[9] = 'Disponible'
+disp[10] = 'Non disponible'
+disp[11] = 'Disponible'
+disp[12] = 'Disponible'
+ 
+
+// ne pas Toucher(editer) la ligne ci dessous
+
+
+
+
+var t
+
+var j = params['diapo']-2
+
+var p = Pic.length
+
+function changedelay(duree) {
+   slideShowSpeed = duree
+   clearTimeout(t)
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+  document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+}
+
+function annuledelay() {
+   slideShowSpeed = 0
+   clearTimeout(t)
+   t = null
+document.images.Diapostate.src = "../diap0.jpg"
+}
+
+
+
+
+function runSlideShow(){
+
+
+
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j + 1
+
+   if (j > (p-1))  { annuledelay(); j--; }
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+document.title=Desc[j]
+
+
+
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+function nextSlideShow(){
+clearTimeout(t)
+
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j + 1
+
+   if (j > (p-1)) j=0
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+document.title=Desc[j]
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+function prevSlideShow(){
+clearTimeout(t)
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j - 1
+
+   if (j < 0) j=p-1
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+ document.title=Desc[j]
+
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+</script>
+ 
+ 
+ 
+</HEAD>
+ 
+ 
+ 
+<!-- ETAPE 2 : INSEREZ  onLoad DANS LA PREMIERE BALISES <BODY> DU DOCUMENT  -->
+ 
+ 
+ 
+<BODY onLoad="runSlideShow()">
+ 
+ 
+ 
+<!-- ETAPE 3 : INSEREZ LE CODE CI DESSOUS ENTRE LES DEUX BALISES <BODY>...</BODY> DU DOCUMENT  -->
+ 
+ 
+ 
+<!-- Ce script et d'autres sont sur le site Gratuit -->
+ 
+<!-- Le code java!! http://lecodejava.com -->
+ <center>
+
+<img src="slideshow1_1.jpg" name='Diapostate'></td>
+<br>
+<font face="Arial" size="3">
+<a href="javascript:annuledelay();" title="Arrêter le défilement automatique des images">Désactiver le diaporama</a>
+<br>Activer le diaporama avec <a href="javascript:changedelay(2000);" title="Faire défiler automatiquement en affichant chaque image pendant 2 secondes">2</a>, <a href="javascript:changedelay(5000);" title="Faire défiler automatiquement en affichant chaque image pendant 5 secondes">5</a> ou 
+<a href="javascript:changedelay(10000);" title="Faire défiler automatiquement en affichant chaque image pendant 10 secondes">10</a> secondes entre les images
+ <br><br><br>
+<table border="0" cellpadding="0" style="border-spacing: 50px 10px;" width="100%">
+<tr><td></td><td id='myCell'><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>Chargement en cours... Veuillez patienter.</center></font>
+</td></tr></table></td>
+<tr></tr><tr></tr><tr></tr><tr></tr>
+ <tr><td><font face="Arial" size="7">
+<p align="left"><a title="Afficher l'image précédente" href="javascript:prevSlideShow()"><font face="Lucida Calligraphy" size="3" color="light-gray">Précédent</a></font></p></td>
+ 
+<td id="VU">
+ <center>
+<img src="slideshow1_1.jpg" name='SlideShow'></td>
+ </center>
+
+<td><font face="Arial" size="7">
+<p align="right"><font face="Lucida Calligraphy" size="3" color="light-gray">&nbsp;&nbsp;<a title="Afficher l'image suivante" href="javascript:nextSlideShow()">Suivant</a>&nbsp;&nbsp;</font></p></td></tr>
+
+</tr>
+</table>
+ </font>
+ </center>
+ 
+<p align=center><a href="index.html" border="0"
+onMouseOver="document.img_1.src='../retour-rouge-vif.png';"
+onMouseOut="document.img_1.src='../retour-rouge-fonce.png';">
+<img name="img_1" src="../retour-rouge-fonce.png" title="Revenir aux miniatures"> </a></td>
+</p> 
+ 
+<!-- Script Size:  2.64 KB --></html>

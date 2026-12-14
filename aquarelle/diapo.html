@@ -1,0 +1,454 @@
+ <html><title>Chargement en cours...</title>
+<!-- TROIS ETAPES D'INSTALLER EFFECT DE FADER IMAGE (IMAGE SLIDESHOW) :
+
+
+
+  1.  METTEZ LE CODE 1 ENTRE LES HEAD DU DOCUMENT HTML
+
+  2.  AJOUTER  onLoad DANS LA PREMIERE BALISE <BODY>
+
+  3.  PLACEZ LE DERNIER CODE 3 ENTRE LES BALISES <BODY> DU DOCUMENT HTML  -->
+
+
+
+<!-- ETAPE 1 : INSEREZ LE CODE 1  ENTRE LES BALISES <HEAD>..</HEAD>  -->
+
+
+
+<HEAD>
+<meta charset="ISO-8859-1">
+
+<script>
+
+var params=new Object();
+
+var tmp=window.location.search.substr(1).split("&");
+for (i=0; i<tmp.length; i++)
+{
+	data=tmp[i].split("=");
+	params[data[0]]=data[1];
+}
+
+
+<!-- Ce script et d'autres sont sur le site GRATUIT -->
+
+<!-- LE CODE JAVA !! http://www.lecodejava.com -->
+
+
+// Definir les variables suivants
+
+
+// Definir la vitesse slideShowSpeed en millisecondes
+
+var slideShowSpeed = 0
+
+
+
+// La duree de crossfade en secondes)
+
+var crossFadeDuration = 3
+
+
+
+// Specifier les dossiers d'image
+
+var Pic = new Array() // ne toucher pas qa
+
+// pour ajouter plus d'images ou juste continuer
+
+// le modele, en ajoutant au tableau ci dessous
+
+
+
+Pic[0] = '01-carnaval-de-venise-d.jpg'
+Pic[1] = '02-maison-bretonne-d.jpg'
+Pic[2] = '03-jeune-fille-dans-un-pre-d.jpg'
+Pic[3] = '04-ceillac-en-queyras-d.jpg'
+Pic[4] = '05-etude-documentaire-aquarelle-et-fusain-d.jpg'
+Pic[5] = '06-vieux-lion-d.jpg'
+Pic[6] = '07-d.jpg'
+Pic[7] = '08-paysage-d.jpg'
+Pic[8] = '09-village-beaujolais-d.jpg'
+Pic[9] = '10-arrosoir-d.jpg'
+Pic[10] = '11-ceillac-en-queyras-d.jpg'
+Pic[11] = '12-regate-d.jpg'
+Pic[12] = '13-d.jpg'
+Pic[13] = '14-d.jpg'
+Pic[14] = '15-port-breton-d.jpg'
+Pic[15] = '16-pivoines-d.jpg'
+Pic[16] = '17-boule-de-suif-d.jpg'
+Pic[17] = '18-cacatoes-survolant-la-foret-amazonienne-d.jpg'
+Pic[18] = '19-d.jpg'
+Pic[19] = '20-d.jpg'
+Pic[20] = '21-bedouine-d.jpg'
+Pic[21] = '22-d.jpg'
+Pic[22] = '23-d.jpg'
+Pic[23] = '24-d.jpg'
+Pic[24] = '25-d.jpg'
+Pic[25] = '26-d.jpg'
+Pic[26] = '27-d.jpg'
+Pic[27] = '28-d.jpg'
+Pic[28] = '29-d.jpg'
+Pic[29] = '30-d.jpg'
+Pic[30] = '31-d.jpg'
+Pic[31] = '32-d.jpg'
+Pic[32] = '33-d.jpg'
+Pic[33] = '34-ars-en-re-d.jpg'
+Pic[34] = '35-d.jpg'
+Pic[35] = '36-d.jpg'
+Pic[36] = '37-d.jpg'
+Pic[37] = '38-d.jpg'
+Pic[38] = '39-d.jpg'
+Pic[39] = '40-d.jpg'
+Pic[40] = '41-d.jpg'
+Pic[41] = '42-d.jpg'
+Pic[42] = '43-d.jpg'
+Pic[43] = '44-d.jpg'
+Pic[44] = '45-d.png'
+Pic[45] = '46-d.jpg'
+Pic[46] = '47-d.jpg'
+Pic[47] = '48-ancienne-bal.jpg'
+Pic[48] = '49.jpg'
+Pic[49] = '50.jpg'
+Pic[50] = '51-atelier.jpg'
+Pic[51] = '52-coeur-de-pavot.jpg'
+Pic[52] = '53-sonnette.jpg'
+Pic[53] = '54-village.jpg'
+Pic[54] = '55-village.jpg'
+Pic[55] = '56-danseuse-tango-d.jpg'
+Pic[56] = '57-sous-bois-d.jpg'
+
+
+
+
+var Desc = new Array()
+
+Desc[0] = 'Carnaval de Venise'
+Desc[1] = 'Maison bretonne'
+Desc[2] = 'Jeune fille dans un pré'
+Desc[3] = 'Ceillac en Queyras'
+Desc[4] = 'Etude documentaire aquarelle et fusain'
+Desc[5] = 'Vieux lion'
+Desc[6] = ''
+Desc[7] = 'Paysage'
+Desc[8] = 'Village beaujolais'
+Desc[9] = 'Arrosoir'
+Desc[10] = 'Ceillac en Queyras'
+Desc[11] = 'Régate'
+Desc[12] = ''
+Desc[13] = ''
+Desc[14] = 'Port breton'
+Desc[15] = 'Pivoines'
+Desc[16] = 'Boule de Suif'
+Desc[17] = 'Cacatoès survolant la forêt amazonienne'
+Desc[18] = ''
+Desc[19] = ''
+Desc[20] = 'Bédouine'
+Desc[21] = ''
+Desc[22] = ''
+Desc[23] = ''
+Desc[24] = ''
+Desc[25] = ''
+Desc[26] = ''
+Desc[27] = ''
+Desc[28] = ''
+Desc[29] = 'Tortue'
+Desc[30] = 'Caneton'
+Desc[31] = 'Brouette'
+Desc[32] = ''
+Desc[33] = 'Ars en Ré'
+Desc[34] = ''
+Desc[35] = 'Maison dans la brume'
+Desc[36] = ''
+Desc[37] = ''
+Desc[38] = ''
+Desc[39] = ''
+Desc[40] = ''
+Desc[41] = ''
+Desc[42] = 'Coq'
+Desc[43] = 'Fleurs de lys'
+Desc[44] = 'Rose trémière'
+Desc[45] = 'Groseilles'
+Desc[46] = 'Rose'
+Desc[47] = 'Ancienne boîte aux lettres'
+Desc[48] = ''
+Desc[49] = ''
+Desc[50] = 'Atelier'
+Desc[51] = 'Coeur de pavot'
+Desc[52] = 'Sonnette'
+Desc[53] = 'Village'
+Desc[54] = 'Village'
+Desc[55] = 'Danseuse tango'
+Desc[56] = 'Sous-bois'
+
+
+var disp = new Array()
+disp[0] = 'Disponible'
+disp[1] = 'Disponible'
+disp[2] = 'Disponible'
+disp[3] = 'Disponible'
+disp[4] = 'Non disponible'
+disp[5] = 'Disponible'
+disp[6] = 'Disponible'
+disp[7] = 'Disponible'
+disp[8] = 'Disponible'
+disp[9] = 'Disponible'
+disp[10] = 'Disponible'
+disp[11] = 'Disponible'
+disp[12] = 'Disponible'
+disp[13] = 'Disponible'
+disp[14] = 'Disponible'
+disp[15] = 'Disponible'
+disp[16] = 'Disponible'
+disp[17] = 'Disponible'
+disp[18] = 'Disponible'
+disp[19] = 'Disponible'
+disp[20] = 'Disponible'
+disp[21] = 'Non disponible'
+disp[22] = 'Non disponible'
+disp[23] = 'Non disponible'
+disp[24] = 'Disponible'
+disp[25] = 'Disponible'
+disp[26] = 'Disponible'
+disp[27] = 'Disponible'
+disp[28] = 'Disponible'
+disp[29] = 'Disponible'
+disp[30] = 'Disponible'
+disp[31] = 'Disponible'
+disp[32] = 'Disponible'
+disp[33] = 'Disponible'
+disp[34] = 'Disponible'
+disp[35] = 'Disponible'
+disp[36] = 'Disponible'
+disp[37] = 'Disponible'
+disp[38] = 'Disponible'
+disp[39] = 'Disponible'
+disp[40] = 'Non disponible'
+disp[41] = 'Disponible'
+disp[42] = 'Disponible'
+disp[43] = 'Disponible'
+disp[44] = 'Disponible'
+disp[45] = 'Disponible'
+disp[46] = 'Disponible'
+disp[47] = 'Disponible'
+disp[48] = 'Disponible'
+disp[49] = 'Disponible'
+disp[50] = 'Disponible'
+disp[51] = 'Non disponible'
+disp[52] = 'Disponible'
+disp[53] = 'Disponible'
+disp[54] = 'Disponible'
+disp[55] = 'Disponible'
+disp[56] = 'Disponible'
+
+
+// ne pas Toucher(editer) la ligne ci dessous
+
+
+
+
+var t
+
+var j = params['diapo']-2
+
+var p = Pic.length
+
+function changedelay(duree) {
+   slideShowSpeed = duree
+   clearTimeout(t)
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+  document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+}
+
+function annuledelay() {
+   slideShowSpeed = 0
+   clearTimeout(t)
+   t = null
+document.images.Diapostate.src = "../diap0.jpg"
+}
+
+
+
+
+function runSlideShow(){
+
+
+
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j + 1
+
+   if (j > (p-1))  { annuledelay(); j--; }
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+document.title=Desc[j]
+
+
+
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+function nextSlideShow(){
+clearTimeout(t)
+
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j + 1
+
+   if (j > (p-1)) j=0
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+document.title=Desc[j]
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+function prevSlideShow(){
+clearTimeout(t)
+   if (document.all){
+
+      document.images.SlideShow.style.filter="blendTrans(duration=2)"
+
+      document.images.SlideShow.style.filter="blendTrans(duration=crossFadeDuration)"
+
+      document.images.SlideShow.filters.blendTrans.Apply()
+
+   }
+
+
+
+   j = j - 1
+
+   if (j < 0) j=p-1
+
+document.images.SlideShow.src = Pic[j]
+ var textnode = document.getElementById('myCell')
+textnode.innerHTML='<center><table border="2"><tr><td><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>'+Desc[j]+'</font><br><font face="Lucida Calligraphy" size="3" color="light-gray">'+(j+1)+'/'+p+' - '+disp[j]+'</font></center></td></tr></table></center>'
+ document.title=Desc[j]
+
+   if (document.all){
+
+      document.images.SlideShow.filters.blendTrans.Play()
+
+   }
+
+document.images.Diapostate.src = "../diap"+slideShowSpeed+".jpg"
+
+ if(slideShowSpeed > 0) {
+   t = setTimeout('runSlideShow()', slideShowSpeed)
+} else {
+
+    t = null
+}
+
+}
+
+</script>
+
+
+
+</HEAD>
+
+
+
+<!-- ETAPE 2 : INSEREZ  onLoad DANS LA PREMIERE BALISES <BODY> DU DOCUMENT  -->
+
+
+
+<BODY onLoad="runSlideShow()">
+
+
+
+<!-- ETAPE 3 : INSEREZ LE CODE CI DESSOUS ENTRE LES DEUX BALISES <BODY>...</BODY> DU DOCUMENT  -->
+
+
+
+<!-- Ce script et d'autres sont sur le site Gratuit -->
+
+<!-- Le code java!! http://lecodejava.com -->
+ <center>
+
+<img src="slideshow1_1.jpg" name='Diapostate'></td>
+<br>
+<font face="Arial" size="3">
+<a href="javascript:annuledelay();" title="Arrêter le défilement automatique des images">Désactiver le diaporama</a>
+<br>Activer le diaporama avec <a href="javascript:changedelay(2000);" title="Faire défiler automatiquement en affichant chaque image pendant 2 secondes">2</a>, <a href="javascript:changedelay(5000);" title="Faire défiler automatiquement en affichant chaque image pendant 5 secondes">5</a> ou
+<a href="javascript:changedelay(10000);" title="Faire défiler automatiquement en affichant chaque image pendant 10 secondes">10</a> secondes entre les images
+ <br><br><br>
+<table border="0" cellpadding="0" style="border-spacing: 50px 10px;" width="100%">
+<tr><td></td><td id='myCell'><table border="2" cellpadding="5"><tr><td><font face="Lucida Calligraphy" size="5" color="light-gray"><center>Chargement en cours... Veuillez patienter.</center></font>
+</td></tr></table></td>
+<tr></tr><tr></tr><tr></tr><tr></tr>
+ <tr><td><font face="Arial" size="7">
+<p align="left"><a title="Afficher l'image précédente" href="javascript:prevSlideShow()"><font face="Lucida Calligraphy" size="3" color="light-gray">Précédent</a></font></p></td>
+
+<td id="VU">
+ <center>
+<img src="slideshow1_1.jpg" name='SlideShow'></td>
+ </center>
+
+<td><font face="Arial" size="7">
+<p align="right"><font face="Lucida Calligraphy" size="3" color="light-gray">&nbsp;&nbsp;<a title="Afficher l'image suivante" href="javascript:nextSlideShow()">Suivant</a>&nbsp;&nbsp;</font></p></td></tr>
+
+</tr>
+</table>
+ </font>
+ </center>
+
+<p align=center><a href="index.html" border="0"
+onMouseOver="document.img_1.src='../retour-rouge-vif.png';"
+onMouseOut="document.img_1.src='../retour-rouge-fonce.png';">
+<img name="img_1" src="../retour-rouge-fonce.png" title="Revenir aux miniatures"> </a></td>
+</p>
+
+<!-- Script Size:  2.64 KB --></html>
